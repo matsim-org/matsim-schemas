@@ -1,7 +1,9 @@
 syntax = "proto3";
 
 // Routing service: a client (e.g. the matsim-rust simulation) asks a router for the legs and activities of a trip.
-// matsim-schemas generates its messages and gRPC stubs: in the Java jar, and in the Rust crate with the feature
+// The versions of the simulation state that requests may route on come from update services in other files of this
+// package, currently pt_timetable_service.proto.
+// matsim-schemas generates the messages and gRPC stubs: in the Java jar, and in the Rust crate with the feature
 // `routing`.
 package matsim.services.routing.v1;
 
@@ -32,10 +34,24 @@ message Request {
   // Simulation clock instant in nanoseconds since simulation start.
   uint64 now_ns = 10;
   bytes request_id = 11;
+  // The version of the simulation state to route on. Without it, the router routes on its base data (e.g. its
+  // transit schedule). With it, the router waits until this version has arrived over the update service that
+  // provides it. It fails the request if the version does not arrive within the client's deadline or was already
+  // released, and never routes on another version instead.
+  SnapshotVersion snapshot_version = 12;
 }
 
 message Response {
   repeated matsim.io.types.Leg legs = 1;
   repeated matsim.io.types.Activity activities = 2;
   bytes request_id = 3;
+  // The version the route was computed on, the one the request named. Not set if the request named none.
+  SnapshotVersion snapshot_version = 4;
+}
+
+// Identifies a version of the simulation state that a request routes on. Snapshot 0 is the base version of every
+// iteration. Update services such as the PT timetable service (pt_timetable_service.proto) send the versions.
+message SnapshotVersion {
+  uint32 iteration = 1;
+  uint32 snapshot_id = 2;
 }

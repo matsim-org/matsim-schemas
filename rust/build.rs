@@ -17,7 +17,10 @@ const TYPE_FILES: &[&str] = &[
 
 /// Routing service API: messages, gRPC client and server, only with the feature `routing`.
 #[cfg(feature = "routing")]
-const ROUTING_FILES: &[&str] = &["matsim/services/routing/v1/routing.proto"];
+const ROUTING_FILES: &[&str] = &[
+    "matsim/services/routing/v1/routing.proto",
+    "matsim/services/routing/v1/pt_timetable_service.proto",
+];
 
 fn main() {
     let proto_root = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("proto");
