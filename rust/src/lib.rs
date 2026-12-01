@@ -38,10 +38,11 @@ pub mod matsim {
     #[cfg(feature = "routing")]
     pub mod services {
         pub mod routing {
-            /// Routing service API (feature `routing`): the messages `Request` and `Response`, the
-            /// gRPC client (`routing_service_client`) and server (`routing_service_server`). The
-            /// timetable versions that requests may route on are sent with `TimetableUpdate` over the
-            /// timetable service (`timetable_service_client`, `timetable_service_server`).
+            /// Routing service API (feature `routing`): the messages `Request`, `Response` and
+            /// `SnapshotVersion`, the gRPC client (`routing_service_client`) and server
+            /// (`routing_service_server`) from `routing.proto`, and the PT timetable service from
+            /// `pt_timetable_service.proto`: `TimetableUpdate` (the versions of the timetable that
+            /// requests may route on), `timetable_service_client` and `timetable_service_server`.
             pub mod v1 {
                 include!(concat!(env!("OUT_DIR"), "/matsim.services.routing.v1.rs"));
             }
